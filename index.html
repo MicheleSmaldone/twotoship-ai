@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4cf32">
+  <meta name="description" content="TwoToShip AI finds paths to production that skip your team’s required checks.">
+  <title>TwoToShip AI · Can a release skip your checks?</title>
+  <link rel="icon" type="image/svg+xml" href="./media/mark.svg">
+  <link rel="preload" href="./fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#top" aria-label="TwoToShip AI home"><img src="./media/mark.svg" width="32" height="32" alt="">TwoToShip AI</a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">Can a release skip your checks?</h1>
+        <p>TwoToShip AI finds paths to production that skip your team’s required checks.</p>
+      </div>
+      <img class="object hero-image" src="./media/deployer-badge-lowered.webp" width="1200" height="800" fetchpriority="high" alt="Black access badge with a vertical key and raised DEPLOYER lettering.">
+    </section>
+
+    <section id="review" aria-labelledby="review-title">
+      <div class="review-intro wrap">
+        <div>
+          <h2 id="review-title">Can someone approve their own release?</h2>
+          <p class="body-copy">This team requires a second reviewer. The admin deploying is on the reviewer list.</p>
+        </div>
+        <img class="object stamp" src="./media/approval-stamp.webp" width="1200" height="800" loading="lazy" alt="A rubber stamp marked APPROVE.">
+      </div>
+      <div class="report wrap">
+        <div class="report-copy">
+          <h3>One setting changed.</h3>
+          <table>
+            <caption>GitHub production environment</caption>
+            <thead><tr><td></td><th scope="col">Yesterday</th><th scope="col">Today</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Prevent self-review</th><td><strong>On</strong></td><td><strong>Off</strong></td></tr>
+              <tr><th scope="row">Who can approve?</th><td>Another reviewer.</td><td>The same admin.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <img class="object" src="./media/approval-switch.webp" width="1200" height="800" loading="lazy" alt="The second approval switch is now set to optional.">
+      </div>
+    </section>
+
+    <section class="coverage wrap" id="coverage" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">What we cover</h2>
+      <ol class="coverage-list">
+        <li><h3>Release paths</h3><p>Which branches, tags, or manual runs can deploy?</p></li>
+        <li><h3>Required checks</h3><p>Does every release require review?</p></li>
+        <li><h3>Production access</h3><p>Who can deploy, and what can they change?</p></li>
+        <li><h3>Changes over time</h3><p>Which paths opened or approvals changed?</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <div class="contact wrap">
+      <h2>Check your release pipeline.</h2>
+      <a class="button" href="mailto:michele.smaldone@epfl.ch?subject=TwoToShip%20AI%20demo">Book a 7-minute demo</a>
+    </div>
+  </footer>
+</body>
+</html>
