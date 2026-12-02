@@ -47,9 +47,9 @@ table { width: 100%; margin-top: 1.7rem; border-collapse: collapse; table-layout
 caption { text-align: left; padding-bottom: 1rem; }
 table td, table th { border: 1px solid #000; text-align: left; vertical-align: top; padding: .85rem clamp(.35rem, 1.5vw, .75rem); overflow-wrap: break-word; }
 table th { font-weight: 600; }
-.coverage { max-width: 64rem; padding-block: clamp(3rem, 7vw, 6rem); }
-.coverage h2 { text-align: center; }
-.coverage-list {
+.coverage, .benefits { max-width: 64rem; padding-block: clamp(3rem, 7vw, 6rem); }
+.coverage h2, .benefits h2 { text-align: center; }
+.coverage-list, .benefits-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.35rem, 3vw, 2.25rem) clamp(1.75rem, 6vw, 5rem);
@@ -60,6 +60,8 @@ table th { font-weight: 600; }
 .coverage-list li::marker { font: 600 1rem var(--mono); }
 .coverage-list h3 { font: 600 1.05rem/1.4 var(--mono); }
 .coverage-list p { margin-top: .45rem; line-height: 1.5; }
+.benefits-list { row-gap: 1rem; line-height: 1.5; }
+.benefits-list li { margin-inline-start: 1.3rem; padding-inline-start: .2rem; }
 .contact { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-block: clamp(3.5rem, 6vw, 6rem); }
 @media (max-width: 48rem) {
   .masthead { min-height: 4.4rem; }
@@ -70,7 +72,7 @@ table th { font-weight: 600; }
   .contact { flex-wrap: wrap; }
 }
 @media (max-width: 38rem) {
-  .coverage-list { grid-template-columns: 1fr; }
+  .coverage-list, .benefits-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 28rem) {
   h1 { font-size: clamp(2.8rem, 14vw, 3.5rem); }
