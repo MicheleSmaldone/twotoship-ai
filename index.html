@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4cf32">
-  <meta name="description" content="TwoToShip AI finds paths to production that skip your team’s required checks.">
-  <title>TwoToShip AI · Can a release skip your checks?</title>
+  <meta name="description" content="TwoToShip AI traces your GitHub-to-AWS release path. See who can deploy, which approvals apply, and what changed.">
+  <title>TwoToShip AI · How can a change reach production?</title>
   <link rel="icon" type="image/svg+xml" href="./media/mark.svg">
   <link rel="preload" href="./fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
@@ -18,8 +18,8 @@
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="headline">
       <div class="hero-copy">
-        <h1 id="headline">Can a release skip your checks?</h1>
-        <p>TwoToShip AI finds paths to production that skip your team’s required checks.</p>
+        <h1 id="headline">How can a change reach production?</h1>
+        <p>TwoToShip AI traces your GitHub-to-AWS release path. See who can deploy, which approvals apply, and what changed.</p>
       </div>
       <img class="object hero-image" src="./media/deployer-badge-lowered.webp" width="1200" height="800" fetchpriority="high" alt="Black access badge with a vertical key and raised DEPLOYER lettering.">
     </section>
@@ -28,7 +28,7 @@
       <div class="review-intro wrap">
         <div>
           <h2 id="review-title">Can someone approve their own release?</h2>
-          <p class="body-copy">This team requires a second reviewer. The admin deploying is on the reviewer list.</p>
+          <p class="body-copy">The team requires independent approval. The person deploying is also a listed reviewer.</p>
         </div>
         <img class="object stamp" src="./media/approval-stamp.webp" width="1200" height="800" loading="lazy" alt="A rubber stamp marked APPROVE.">
       </div>
@@ -40,7 +40,7 @@
             <thead><tr><td></td><th scope="col">Yesterday</th><th scope="col">Today</th></tr></thead>
             <tbody>
               <tr><th scope="row">Prevent self-review</th><td><strong>On</strong></td><td><strong>Off</strong></td></tr>
-              <tr><th scope="row">Who can approve?</th><td>Another reviewer.</td><td>The same admin.</td></tr>
+              <tr><th scope="row">Who can approve?</th><td>Another reviewer.</td><td>The person deploying.</td></tr>
             </tbody>
           </table>
         </div>
@@ -52,8 +52,8 @@
       <h2 id="coverage-title">What we cover</h2>
       <ol class="coverage-list">
         <li><h3>Release paths</h3><p>Which branches, tags, or manual runs can deploy?</p></li>
-        <li><h3>Required checks</h3><p>Does every release require review?</p></li>
-        <li><h3>Production access</h3><p>Who can deploy, and what can they change?</p></li>
+        <li><h3>Required checks</h3><p>Which releases need someone else’s approval?</p></li>
+        <li><h3>Production access</h3><p>Which workflows can use the AWS deployment role?</p></li>
         <li><h3>Changes over time</h3><p>Which paths opened or approvals changed?</p></li>
       </ol>
     </section>
