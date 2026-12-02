@@ -49,6 +49,7 @@ table td, table th { border: 1px solid #000; text-align: left; vertical-align: t
 table th { font-weight: 600; }
 .coverage, .benefits { max-width: 64rem; padding-block: clamp(3rem, 7vw, 6rem); }
 .coverage h2, .benefits h2 { text-align: center; }
+.coverage .scope { margin-top: .75rem; text-align: center; line-height: 1.5; }
 .coverage-list, .benefits-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4cf32">
-  <meta name="description" content="TwoToShip AI checks your GitHub and AWS settings to show who can deploy to production, which releases can skip approval, and what changed since your last review.">
-  <title>TwoToShip AI · Find gaps in your release pipeline.</title>
+  <meta name="description" content="TwoToShip AI shows how software updates reach your customers. Spot people with more access than they need and releases that depend on just one person.">
+  <title>TwoToShip AI · Find weak spots before you ship.</title>
   <link rel="icon" type="image/svg+xml" href="./media/mark.svg">
   <link rel="preload" href="./fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
@@ -18,8 +18,8 @@
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="headline">
       <div class="hero-copy">
-        <h1 id="headline">Find gaps in your release pipeline.</h1>
-        <p>TwoToShip AI checks your GitHub and AWS settings to show who can deploy to production, which releases can skip approval, and what changed since your last review.</p>
+        <h1 id="headline">Find weak spots before you ship.</h1>
+        <p>TwoToShip AI shows how software updates reach your customers. Spot people with more access than they need and releases that depend on just one person.</p>
       </div>
       <img class="object hero-image" src="./media/deployer-badge-lowered.webp" width="1200" height="800" fetchpriority="high" alt="Black access badge with a vertical key and raised DEPLOYER lettering.">
     </section>
@@ -27,14 +27,14 @@
     <section id="review" aria-labelledby="review-title">
       <div class="review-intro wrap">
         <div>
-          <h2 id="review-title">Know who can ship and what changed.</h2>
-          <p class="body-copy">See which people and workflows can deploy, where a required review can be skipped, and which setting to fix.</p>
+          <h2 id="review-title">One person can now approve their own release.</h2>
+          <p class="body-copy">The team agreed that every update needs a second pair of eyes. One change in GitHub let the person releasing an update sign off on it too.</p>
         </div>
         <img class="object stamp" src="./media/approval-stamp.webp" width="1200" height="800" loading="lazy" alt="">
       </div>
       <div class="report wrap">
         <div class="report-copy">
-          <h3>One setting changed.</h3>
+          <h3>What changed?</h3>
           <table>
             <caption>GitHub production environment</caption>
             <thead><tr><td></td><th scope="col">Yesterday</th><th scope="col">Today</th></tr></thead>
@@ -50,6 +50,7 @@
 
     <section class="coverage wrap" id="coverage" aria-labelledby="coverage-title">
       <h2 id="coverage-title">What we cover</h2>
+      <p class="scope">For teams releasing from GitHub Actions to AWS.</p>
       <ol class="coverage-list">
         <li><h3>Release paths</h3><p>Which branches, tags, or manual runs can deploy?</p></li>
         <li><h3>Required checks</h3><p>Which releases need someone else’s approval?</p></li>
@@ -58,22 +59,20 @@
       </ol>
     </section>
     <section class="benefits wrap" id="benefits" aria-labelledby="benefits-title">
-      <h2 id="benefits-title">What your team gets</h2>
+      <h2 id="benefits-title">Where your team saves time</h2>
       <ul class="benefits-list">
-        <li>See who can ship to production.</li>
-        <li>Find releases that can skip review.</li>
-        <li>Pinpoint excessive deployment access.</li>
-        <li>See who gained access after a change.</li>
-        <li>Review GitHub and AWS settings in one place.</li>
-        <li>Spot releases that depend on one approver.</li>
-        <li>Answer audit questions with dated settings.</li>
-        <li>Confirm a fix restores the intended rule.</li>
+        <li>Find who can approve an urgent fix without asking around.</li>
+        <li>Review GitHub and AWS access side by side.</li>
+        <li>See which permissions changed since your last review.</li>
+        <li>Spot a missing backup before the usual approver is away.</li>
+        <li>Answer a client’s access question with dated settings.</li>
+        <li>Recheck a fix against the rule your team agreed on.</li>
       </ul>
     </section>
   </main>
   <footer>
     <div class="contact wrap">
-      <h2>Check your release pipeline.</h2>
+      <h2>See it in action.</h2>
       <a class="button" href="mailto:michele.smaldone@epfl.ch?subject=TwoToShip%20AI%20demo">Book a 7-minute demo</a>
     </div>
   </footer>
