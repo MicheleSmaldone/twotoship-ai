@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Release dashboard · TwoToShip AI</title>
+  <link rel="stylesheet" href="release-workspace.css?v=review-actions-33">
+  <link rel="stylesheet" href="release-details.css?v=access-66">
+</head>
+<body>
+  <header><div class="bar">
+    <span class="brand"><img src="logos/twotoship.svg" alt="">TwoToShip AI</span>
+  </div>
+    <div class="project-switcher">
+      <a id="workspace-back" href="./index.html"><span aria-hidden="true">←</span> Home</a>
+      <nav id="projects" aria-label="Projects"></nav>
+    </div>
+  </header>
+  <main>
+    <h1 id="app-name"></h1>
+    <p id="project-intro"></p>
+    <section class="agreement-card" id="dashboard-agreements" aria-labelledby="agreements-title"></section>
+    <div id="sections"></div>
+  </main>
+  <dialog id="slack-draft" aria-labelledby="slack-heading">
+    <div class="dialog-top">
+      <h2 id="slack-heading">Contact on Slack</h2>
+      <form method="dialog"><button aria-label="Close draft">×</button></form>
+    </div>
+    <label for="slack-message">Message for <strong id="slack-recipient"></strong></label>
+    <textarea id="slack-message" rows="4"></textarea>
+    <p>Demo profile. Copy the message and choose a recipient in Slack.</p>
+    <div class="draft-actions">
+      <button type="button" id="copy-message">Copy message</button>
+      <a href="https://app.slack.com/client" target="_blank" rel="noopener noreferrer">Open Slack ↗</a>
+    </div>
+    <p role="status"></p>
+  </dialog>
+  <script src="release-samples.js?v=review-actions-33"></script><script src="release-links.js?v=review-actions-33"></script><script src="release-workspace.js?v=access-66"></script>
+  <script src="release-details.js?v=home-65"></script>
+  <script src="release-fixes.js?v=review-actions-33"></script>
+  <script src="release-picker.js?v=compact-release-cards-46"></script>
+</body>
+</html>

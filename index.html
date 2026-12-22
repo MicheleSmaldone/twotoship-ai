@@ -3,89 +3,255 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4cf32">
-  <meta name="description" content="TwoToShip AI shows how software updates reach your customers. Spot people with more access than they need and releases that depend on just one person.">
-  <title>TwoToShip AI · Find weak spots in your release process.</title>
+  <meta name="theme-color" content="#faf9f4">
+  <meta name="description" content="See what’s holding up your software release, who can act, and where settings across your tools conflict with your team’s release rules.">
+  <title>TwoToShip AI — Know what’s holding up your release</title>
   <link rel="icon" type="image/svg+xml" href="./media/mark.svg">
   <link rel="preload" href="./fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
+  <script>
+    // Keep previously shared dashboard URLs working after introducing the homepage.
+    if (['app', 'view', 'tool', 'setting', 'release'].some(key => new URLSearchParams(location.search).has(key))) {
+      location.replace('./dashboard-prototype.html' + location.search + location.hash);
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead wrap">
-    <a class="brand" href="#top" aria-label="TwoToShip AI home"><img src="./media/mark.svg" width="32" height="32" alt="">TwoToShip AI</a>
+    <a class="brand" href="./index.html" aria-label="TwoToShip AI home"><img src="./media/mark.svg" width="38" height="38" alt="">TwoToShip AI</a>
+    <nav aria-label="Main navigation">
+      <a class="nav-demo" href="#demo">Watch presentation</a>
+      <a class="button button-small" href="./dashboard-prototype.html?app=All%20projects">Demo</a>
+    </nav>
   </header>
   <main id="main">
-    <section class="hero wrap" id="top" aria-labelledby="headline">
-      <div class="hero-copy">
-        <h1 id="headline">Find weak spots in your release process.</h1>
-        <p>TwoToShip AI shows how software updates reach your customers. Spot people with more access than they need and releases that depend on just one person.</p>
+    <section class="hero wrap" aria-labelledby="headline">
+      <h1 id="headline">Know what’s holding up your release.</h1>
+      <p class="release-intro">TwoToShip AI connects your development tools to show what changed, who needs to act, and whether your team’s release rules are being followed.</p>
+      <div class="release-map" id="how-title">
+        <div class="workflow-questions">
+          <span>What’s holding up this release?</span>
+          <span>How long have we been waiting?</span>
+        </div>
+        <figure class="release-map-flow" aria-labelledby="release-map-caption">
+          <figcaption class="flow-heading">
+            <span id="release-map-caption">Your release workflow</span>
+            <button class="map-playback" type="button" hidden>Pause</button>
+          </figcaption>
+          <div class="release-map-endpoint"><span>New software</span></div>
+          <span class="release-map-arrow" aria-hidden="true">→</span>
+          <div class="release-map-tools">
+            <svg class="release-map-connections" aria-hidden="true"></svg>
+            <span class="release-map-tool" data-tool="github"><img src="./logos/github.svg" alt="" width="24" height="24">GitHub</span>
+            <span class="release-map-tool" data-tool="github-actions"><img src="./logos/github-actions.svg" alt="" width="24" height="24">GitHub Actions</span>
+            <span class="release-map-tool" data-tool="aws-lambda"><img src="./logos/aws-lambda.svg" alt="" width="24" height="24">AWS Lambda</span>
+            <span class="release-map-tool" data-tool="azure-repos"><img src="./logos/azure-repos.svg" alt="" width="24" height="24">Azure Repos</span>
+            <span class="release-map-tool" data-tool="azure-pipelines"><img src="./logos/azure-pipelines.svg" alt="" width="24" height="24">Azure Pipelines</span>
+            <span class="release-map-tool" data-tool="azure-app-service"><img src="./logos/azure-app-service.svg" alt="" width="24" height="24">Azure App Service</span>
+            <span class="release-map-tool" data-tool="vercel"><img src="./logos/vercel.svg" alt="" width="24" height="24">Vercel</span>
+          </div>
+          <span class="release-map-arrow" aria-hidden="true">→</span>
+          <div class="release-map-endpoint"><span>Production</span></div>
+        </figure>
+        <div class="workflow-questions workflow-questions-bottom">
+          <span>Which steps are still manual?</span>
+          <span>Who else can approve?</span>
+        </div>
       </div>
-      <img class="object hero-image" src="./media/deployer-badge-lowered.webp" width="1200" height="800" fetchpriority="high" alt="Black access badge with a vertical key and raised DEPLOYER lettering.">
     </section>
 
-    <section id="review" aria-labelledby="review-title">
-      <div class="review-intro wrap">
-        <div>
-          <h2 id="review-title">One person can now approve their own release.</h2>
-          <p class="body-copy">The team agreed that every update needs a second pair of eyes. One change in GitHub let the person releasing an update sign off on it too.</p>
+    <section class="project-summary wrap" id="releases" aria-labelledby="projects-title">
+      <div class="release-map-flow project-flow">
+        <header class="flow-heading">
+          <h2 id="projects-title">Your releases in TwoToShip AI</h2>
+          <span class="sample-label">Sample data</span>
+        </header>
+        <div class="release-map-endpoint">New software</div>
+        <div class="project-connector project-input" aria-hidden="true">
+          <svg class="connector-branches" viewBox="0 0 36 200" preserveAspectRatio="none">
+            <path d="M0 0 C28 0 5 100 24 100 M0 200 C28 200 5 100 24 100"/>
+          </svg>
+          <svg class="connector-arrow" viewBox="0 0 36 16">
+            <path d="M0 8H34 M28 2L34 8 28 14"/>
+          </svg>
         </div>
-        <img class="object stamp" src="./media/approval-stamp.webp" width="1200" height="800" loading="lazy" alt="">
-      </div>
-      <div class="report wrap">
-        <div class="report-copy">
-          <h3>What changed?</h3>
-          <table>
-            <caption>GitHub production environment</caption>
-            <thead><tr><td></td><th scope="col">Yesterday</th><th scope="col">Today</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Prevent self-review</th><td><strong>On</strong></td><td><strong>Off</strong></td></tr>
-              <tr><th scope="row">Who can approve?</th><td>Another reviewer.</td><td>The person deploying.</td></tr>
-            </tbody>
-          </table>
+        <div class="project-links">
+          <img class="review-hub" src="./media/mark.svg" width="68" height="68" alt="TwoToShip AI">
+          <a class="project-link waiting" href="./dashboard-prototype.html?app=Customer%20portal">
+            <strong>Customer portal</strong>
+            <span class="project-tools">
+              <img src="./logos/azure-repos.svg" alt="Azure Repos">
+              <img src="./logos/azure-pipelines.svg" alt="Azure Pipelines">
+              <img src="./logos/azure-app-service.svg" alt="Azure App Service">
+            </span>
+            <svg class="review-path" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 50 H35 C98 50 68 150 150 150"/>
+              <path d="M150 150 C232 150 202 50 265 50 H300"/>
+            </svg>
+            <svg class="review-symbol" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+            <span class="project-status"><b>Waiting 48 hours for approval</b>Another approver is available.</span>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-link gap" href="./dashboard-prototype.html?app=Online%20store">
+            <strong>Online store</strong>
+            <span class="project-tools">
+              <img src="./logos/github.svg" alt="GitHub">
+              <img src="./logos/github-actions.svg" alt="GitHub Actions">
+              <img src="./logos/aws-lambda.svg" alt="AWS Lambda">
+            </span>
+            <svg class="review-path" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 50 H150"/><path d="M150 50 H300"/>
+            </svg>
+            <svg class="review-symbol" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10.3 4.5a2 2 0 0 1 3.4 0l8 13.5a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 10v4 M12 17.5v.1"/>
+            </svg>
+            <span class="project-status"><b>Approval missing</b>Restores can bypass review.</span>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project-link resolved" href="./dashboard-prototype.html?app=Company%20website">
+            <strong>Company website</strong>
+            <span class="project-tools">
+              <img src="./logos/github.svg" alt="GitHub">
+              <img src="./logos/github-actions.svg" alt="GitHub Actions">
+              <img src="./logos/vercel.svg" alt="Vercel">
+            </span>
+            <svg class="review-path" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 50 H35 C98 50 68 -50 150 -50"/>
+              <path d="M150 -50 C232 -50 202 50 265 50 H300"/>
+            </svg>
+            <svg class="review-symbol" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+            </svg>
+            <span class="project-status"><b>Link check restored</b>Broken links now block publication.</span>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
-        <img class="object" src="./media/approval-switch.webp" width="1200" height="800" loading="lazy" alt="The second approval switch is now set to optional.">
+        <div class="project-connector project-output" aria-hidden="true">
+          <svg class="connector-branches" viewBox="0 0 36 200" preserveAspectRatio="none">
+            <path d="M0 0 C28 0 5 100 24 100 M0 200 C28 200 5 100 24 100"/>
+          </svg>
+          <svg class="connector-arrow" viewBox="0 0 36 16">
+            <path d="M0 8H34 M28 2L34 8 28 14"/>
+          </svg>
+        </div>
+        <div class="release-map-endpoint">Production</div>
       </div>
     </section>
 
-    <section class="coverage wrap" id="coverage" aria-labelledby="coverage-title">
-      <h2 id="coverage-title">What we cover</h2>
-      <p class="scope">For teams releasing from GitHub Actions to AWS.</p>
-      <ol class="coverage-list">
-        <li><h3>Release paths</h3><p>Which branches, tags, or manual runs can deploy?</p></li>
-        <li><h3>Required checks</h3><p>Which releases need someone else’s approval?</p></li>
-        <li><h3>Production access</h3><p>Which workflows can use the AWS deployment role?</p></li>
-        <li><h3>Changes over time</h3><p>Which paths opened or approvals changed?</p></li>
-      </ol>
+    <section class="approval-example wrap" aria-labelledby="approval-title">
+      <div class="section-heading">
+        <h2 id="approval-title">A release has been waiting for 48 hours.</h2>
+        <p>The build is ready. The tests have passed. Production is waiting for approval.</p>
+        <p>Find who can unblock a release without chasing people across tools.</p>
+      </div>
+      <article class="approval-card" aria-label="Customer portal approval example">
+        <header class="guide-header">
+          <strong><img src="./logos/azure-pipelines.svg" width="22" height="22" alt="Azure Pipelines">Customer portal</strong>
+          <span>Sample data</span>
+        </header>
+        <dl>
+          <div><dt>Time waiting</dt><dd><strong>48 hours</strong> at last review</dd></div>
+          <div><dt>Next to act</dt><dd><span class="guide-person"><span class="guide-avatar" style="background-position:100% 0%" aria-hidden="true"></span>Maya Patel</span></dd></div>
+          <div><dt>Can also approve</dt><dd><span class="guide-person"><span class="guide-avatar" style="background-position:50% 50%" aria-hidden="true"></span>Clara Hayes</span></dd></div>
+          <div><dt>Next step</dt><dd><a href="./dashboard-prototype.html?app=Customer%20portal">Review the pending approval <span aria-hidden="true">↗</span></a></dd></div>
+        </dl>
+      </article>
     </section>
-    <section class="benefits wrap" id="benefits" aria-labelledby="benefits-title">
-      <h2 id="benefits-title">Where your team saves time</h2>
-      <figure class="review-comparison">
-        <figcaption>Who gained access to release an update?</figcaption>
-        <div class="comparison-row">
-          <strong>Manual review</strong>
-          <div class="review-steps"><span>Check GitHub</span><i aria-hidden="true">→</i><span>Check AWS</span><i aria-hidden="true">→</i><span>Compare with last review</span></div>
+
+    <section class="review-section" id="how-it-works" aria-labelledby="review-title">
+      <div class="wrap">
+        <div class="section-heading review-heading">
+          <h2 id="review-title">One permission changed. An approval disappeared.</h2>
+          <p>AWS now allows a restore, but GitHub doesn’t require the agreed approval. TwoToShip connects the two and shows how to fix it.</p>
         </div>
-        <div class="comparison-row">
-          <strong>With TwoToShip AI</strong>
-          <div class="review-steps"><span class="report-step">See access changes in one report</span></div>
+        <article class="review-guide" aria-label="AI release review explained">
+          <header class="guide-header"><strong>Online store · Release 42</strong><time datetime="2026-12-08T09:40:00+01:00">8 Dec 2026, 09:40 CET</time></header>
+          <div class="guide-body">
+            <div class="guide-row">
+              <div class="guide-finding">
+                <h3>AWS restore permission: Denied → Allowed</h3>
+                <p class="guide-highlight"><span class="guide-person"><span class="guide-avatar" style="background-position:0% 0%" aria-hidden="true"></span>Nora Lin</span> can restore the payment page on <span class="guide-tool"><img src="./logos/aws-lambda.svg" width="21" height="21" alt="">AWS Lambda</span> without <span class="guide-person"><span class="guide-avatar" style="background-position:50% 0%" aria-hidden="true"></span>Elliot Reed</span>’s approval in <span class="guide-tool"><img src="./logos/github.svg" width="21" height="21" alt="">GitHub</span>.</p>
+              </div>
+              <div class="guide-callout"><span class="guide-arrow" aria-hidden="true"></span><div><strong>What’s wrong</strong><p>AI shows how a change in one tool lets the release bypass an approval.</p></div></div>
+            </div>
+            <div class="guide-row">
+              <p class="guide-agreement guide-highlight"><strong>Agreed</strong> A second engineer approves before an earlier version goes live.</p>
+              <div class="guide-callout"><span class="guide-arrow" aria-hidden="true"></span><div><strong>What you agreed</strong><p>The team’s rule that AI checks the release against.</p></div></div>
+            </div>
+            <div class="guide-row guide-bottom">
+              <div class="guide-actions">
+                <div><a class="guide-fix" href="#fix-preview"><img src="./media/ai.svg" width="28" height="28" alt="">Review AI fix</a><p>Require a separate reviewer before a restore.</p></div>
+                <span class="guide-owner guide-highlight">Owner <span class="guide-person"><span class="guide-avatar" style="background-position:100% 0%" aria-hidden="true"></span>Maya Patel</span></span>
+              </div>
+              <div class="guide-callout"><span class="guide-arrow" aria-hidden="true"></span><div><strong>Who owns it</strong><p>The person responsible for reviewing the finding and the proposed fix.</p></div></div>
+            </div>
+          </div>
+        </article>
+        <div class="fix-preview" id="fix-preview">
+          <div class="fix-heading">
+            <h3>Review the proposed fix. Stay in control.</h3>
+            <p>See exactly what needs to change, why it matters, and who should approve it.</p>
+          </div>
+          <figure class="full-fix-card">
+            <picture>
+              <source media="(max-width:580px)" srcset="./media/fix-full-mobile.png" width="704" height="1148">
+              <img src="./media/fix-full.png" width="1360" height="1000" loading="lazy" alt="Complete Review AI fix card: agreement requiring a second engineer’s approval, GitHub settings changing from no reviewer to Elliot Reed and self-approval from Off to On, the effect on the restore, owner Maya Patel, and Cancel and Apply changes buttons.">
+            </picture>
+          </figure>
+          <p class="fix-note">The demo simulates the proposed changes using sample data.</p>
         </div>
-      </figure>
-      <ul class="benefits-list">
-        <li>Find who can approve an urgent fix without asking around.</li>
-        <li>Review GitHub and AWS access side by side.</li>
-        <li>See which permissions changed since your last review.</li>
-        <li>Spot a missing backup before the usual approver is away.</li>
-        <li>Answer a client’s access question with dated settings.</li>
-        <li>Recheck a fix against the rule your team agreed on.</li>
+      </div>
+    </section>
+
+    <section class="benefits wrap" aria-labelledby="benefits-title">
+      <h2 id="benefits-title">Spend less time chasing releases.</h2>
+      <ul>
+        <li><img src="./icons/workflow.svg" alt="" width="26" height="26" loading="lazy"><div><h3>Reduce approval delays</h3><p>Find who can approve and where releases are waiting.</p></div></li>
+        <li><img src="./icons/layers.svg" alt="" width="26" height="26" loading="lazy"><div><h3>Save engineering time</h3><p>Review settings across tools in one place.</p></div></li>
+        <li><img src="./icons/arrow-left-right.svg" alt="" width="26" height="26" loading="lazy"><div><h3>Catch unintended changes</h3><p>See when permissions or release requirements change.</p></div></li>
+        <li><img src="./icons/users-round.svg" alt="" width="26" height="26" loading="lazy"><div><h3>Reduce dependency on individuals</h3><p>Make release knowledge accessible to the whole team.</p></div></li>
+        <li><img src="./icons/sliders-horizontal.svg" alt="" width="26" height="26" loading="lazy"><div><h3>Simplify access reviews</h3><p>Understand who can change, approve and deploy software.</p></div></li>
+        <li>
+          <img src="./icons/clipboard-check.svg" alt="" width="26" height="26" loading="lazy">
+          <div>
+            <h3>Make audits easier</h3>
+            <div class="audit-tags" role="group" aria-label="Relevant audit standards and frameworks">
+              <span>ISO 27001</span>
+              <span>SOC 2</span>
+              <span>PCI DSS</span>
+              <span>NIST CSF 2.0</span>
+            </div>
+            <p>Show who can approve releases and what changed since your last review.</p>
+          </div>
+        </li>
       </ul>
     </section>
+
+    <section class="demo-section wrap" id="demo" aria-labelledby="demo-title">
+      <div class="section-heading demo-heading"><h2 id="demo-title">Watch the presentation</h2></div>
+      <video controls playsinline preload="none" poster="./media/demo-poster.jpg" width="1920" height="1080" aria-label="Who else can approve? A one-minute TwoToShip AI walkthrough with English subtitles">
+        <source src="./media/twotoship-demo.mp4" type="video/mp4">
+        <p><a href="./media/twotoship-demo.mp4">Watch the TwoToShip presentation</a></p>
+      </video>
+      <details class="transcript">
+        <summary>Read the transcript</summary>
+        <p>Our update passed every test. So why are we still waiting two days later? TwoToShip AI shows what’s holding it up. Let’s open the Customer portal.</p>
+        <p>Here we can see each step and who’s responsible. Maya normally approves the update before it goes live. But does it have to be Maya? Let’s check Release history.</p>
+        <p>The AI checked this release against the team’s rules. The last release changed who can approve. The client’s release owners took over from the account team. This update still needs approval. Let’s open the pending request.</p>
+        <p>Here’s when the team asked for approval. Two days later, they’re still waiting. Only one person needs to sign off. It can be Maya or Clara. Let’s click Clara’s name to double-check.</p>
+        <p>Her access map shows what she can do on each project. She can approve updates to the Customer portal. TwoToShip is read-only. A person must approve the release.</p>
+        <p><a href="./media/demo-en.vtt" download>Download English subtitles (VTT)</a></p>
+      </details>
+    </section>
+    <section class="demo-contact wrap" aria-labelledby="contact-title">
+      <h2 id="contact-title">How much time does your team spend coordinating releases?</h2>
+      <p>Let’s walk through your release process together.</p>
+      <a class="button" href="mailto:michele.smaldone@epfl.ch?subject=TwoToShip%20AI">Talk to us <span aria-hidden="true">↗</span></a>
+    </section>
   </main>
-  <footer>
-    <div class="contact wrap">
-      <h2>See it in action.</h2>
-      <a class="button" href="mailto:michele.smaldone@epfl.ch?subject=TwoToShip%20AI%20demo">Book a 7-minute demo</a>
-    </div>
-  </footer>
+  <script src="./media/release-map.js" defer></script>
 </body>
 </html>
